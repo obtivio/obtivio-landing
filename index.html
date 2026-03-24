@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obtivio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e0f7fa;
+      color: #1a3a4a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #1a3a4a;
+      margin-bottom: 2.5rem;
+      opacity: 0.6;
+    }
+
+    .claim {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .subline {
+      font-size: 1rem;
+      text-align: center;
+      color: #2a5a6a;
+      max-width: 400px;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+    }
+
+    .tiles {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .tile {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      width: 220px;
+      text-decoration: none;
+      color: #1a3a4a;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .tile.coming-soon {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .tile.coming-soon:hover {
+      transform: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .tile-emoji {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tile-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .tile-desc {
+      font-size: 0.85rem;
+      color: #4a7a8a;
+      line-height: 1.4;
+    }
+
+    .tile-badge {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0e7490;
+      background: #e0f7fa;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .feedback {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2.5rem;
+    }
+
+    .feedback p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #2a5a6a;
+    }
+
+    .feedback a {
+      display: inline-block;
+      background: #1a3a4a;
+      color: white;
+      border-radius: 8px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.9rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .feedback a:hover {
+      background: #0e2a38;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      color: #4a7a8a;
+      text-align: center;
+    }
+
+    footer a {
+      color: #4a7a8a;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .legal {
+      max-width: 600px;
+      width: 100%;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(26,58,74,0.1);
+      padding-top: 2rem;
+    }
+
+    .legal details {
+      margin-bottom: 1rem;
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+
+    .legal summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #1a3a4a;
+    }
+
+    .legal-content {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #4a7a8a;
+      line-height: 1.7;
+    }
+
+    .legal-content h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2a5a6a;
+      margin: 1rem 0 0.3rem;
+    }
+
+    .legal-content p { margin-bottom: 0.5rem; }
+    .legal-content ul { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <div class="logo">obtivio</div>
+
+  <h1 class="claim">Entdecken. Erleben. Erinnern.</h1>
+  <p class="subline">Wir finden geprüfte Empfehlungen für die Momente, die bleiben.</p>
+
+  <div class="tiles">
+    <a href="https://ollie.obtivio.com" class="tile">
+      <div class="tile-emoji">🐙</div>
+      <div class="tile-name">Ollie</div>
+      <div class="tile-desc">Kindergeburtstag im Rhein-Main-Gebiet</div>
+      <div class="tile-badge">Jetzt entdecken →</div>
+    </a>
+
+    <div class="tile coming-soon">
+      <div class="tile-emoji">✨</div>
+      <div class="tile-name">Bald hier</div>
+      <div class="tile-desc">Das nächste Erlebnis wartet schon.</div>
+      <div class="tile-badge">Coming soon</div>
+    </div>
+  </div>
+
+  <div class="feedback">
+    <p><strong>Was vermisst du?</strong><br/>Sag uns, welches Erlebnis du als nächstes suchst.</p>
+    <!-- Tally-Formular: FORM-ID hier eintragen -->
+    <a href="https://tally.so/r/oboyJX" target="_blank">Feedback geben</a>
+  </div>
+
+  <footer style="margin-top: 2rem; margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+    <a href="mailto:info@obtivio.com">info@obtivio.com</a>
+    <div style="display: flex; gap: 1.5rem;">
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="#impressum">Impressum</a>
+    </div>
+  </footer>
+
+  <!-- Impressum -->
+  <section id="impressum" class="legal">
+    <div class="legal-content">
+      <h3 style="font-size:1rem; color:#1a3a4a; margin-bottom:0.75rem;">Impressum</h3>
+      <p>Sebastian Semfke<br>Burgstraße 126<br>60389 Frankfurt am Main<br><em>(Privatperson — nicht im Handelsregister eingetragen)</em></p>
+      <h3>Kontakt</h3>
+      <p><a href="mailto:info@obtivio.com">info@obtivio.com</a></p>
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>Sebastian Semfke, Burgstraße 126, 60389 Frankfurt am Main</p>
+      <h3>Haftungsausschluss</h3>
+      <p>Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Als Privatperson übernehme ich jedoch keine Gewähr für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.</p>
+      <p>Für externe Links zu Inhalten Dritter übernehme ich keine Haftung. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+      <p>Die Nutzung dieser Website erfolgt auf eigene Gefahr. Eine Haftung für direkte oder indirekte Schäden, die aus der Nutzung entstehen, ist — soweit gesetzlich zulässig — ausgeschlossen.</p>
+    </div>
+  </section>
+
+  <!-- Datenschutz -->
+  <section id="datenschutz" class="legal">
+    <div class="legal-content">
+      <h3 style="font-size:1rem; color:#1a3a4a; margin-bottom:0.75rem;">Datenschutzerklärung</h3>
+      <h3>1. Verantwortlicher</h3>
+      <p>Sebastian Semfke, Burgstraße 126, 60389 Frankfurt am Main<br>
+      E-Mail: <a href="mailto:info@obtivio.com">info@obtivio.com</a></p>
+      <h3>2. Was wir verarbeiten</h3>
+      <p>Auf dieser Seite gibt es ein freiwilliges Feedback-Formular (Tally). Wir erheben:</p>
+      <ul>
+        <li>Deine Antworten auf die Feedback-Fragen (anonym, kein Pflichtfeld)</li>
+        <li>Deine E-Mail-Adresse — nur wenn du sie freiwillig angibst und nur für Rückfragen zu deinem Feedback</li>
+      </ul>
+      <p>Wir nutzen deine E-Mail ausschließlich für Rückfragen zu deinem Feedback — kein Newsletter, keine Weitergabe.</p>
+      <h3>3. Rechtsgrundlage</h3>
+      <p>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Widerruf jederzeit per E-Mail an <a href="mailto:info@obtivio.com">info@obtivio.com</a>.</p>
+      <h3>4. Auftragsverarbeiter</h3>
+      <p><strong>Tally So BV</strong> — Keizersgracht 391, Amsterdam, Niederlande (EU). <a href="https://tally.so/help/privacy-policy" target="_blank">Datenschutzerklärung →</a></p>
+      <p><strong>Hetzner Online GmbH</strong> — Industriestr. 25, 91710 Gunzenhausen, Deutschland.</p>
+      <h3>5. Speicherdauer</h3>
+      <p>E-Mail-Adressen werden nach Erledigung der Rückfrage gelöscht, spätestens nach 12 Monaten.</p>
+      <h3>6. Deine Rechte</h3>
+      <p>Auskunft, Berichtigung, Löschung, Widerruf — per E-Mail an <a href="mailto:info@obtivio.com">info@obtivio.com</a>. Beschwerderecht bei der Hessischen Datenschutzbeauftragten, Wiesbaden.</p>
+    </div>
+  </section>
+
+</body>
+</html>
